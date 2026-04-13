@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(0.98 0.01 240);
+    --foreground: oklch(0.15 0.04 240);
+    --card: oklch(1 0 0 / 0.7);
+    --card-foreground: oklch(0.15 0.04 240);
+    --popover: oklch(1 0 0 / 0.8);
+    --popover-foreground: oklch(0.15 0.04 240);
+    --primary: oklch(0.45 0.15 240); /* Deep Indigo */
+    --primary-foreground: oklch(0.98 0.01 240);
+    --secondary: oklch(0.92 0.03 160); /* Soft Emerald */
+    --secondary-foreground: oklch(0.25 0.08 160);
+    --muted: oklch(0.94 0.02 240);
+    --muted-foreground: oklch(0.45 0.04 240);
+    --accent: oklch(0.85 0.12 80); /* Warm Gold */
+    --accent-foreground: oklch(0.25 0.05 80);
+    --destructive: oklch(0.55 0.2 25);
+    --border: oklch(0.85 0.03 240 / 0.5);
+    --input: oklch(0.85 0.03 240 / 0.5);
+    --ring: oklch(0.45 0.15 240);
+    --radius: 1rem;
+}
+
+.dark {
+    --background: oklch(0.1 0.03 240);
+    --foreground: oklch(0.95 0.02 240);
+    --card: oklch(0.15 0.04 240 / 0.6);
+    --card-foreground: oklch(0.95 0.02 240);
+    --popover: oklch(0.15 0.04 240 / 0.8);
+    --popover-foreground: oklch(0.95 0.02 240);
+    --primary: oklch(0.65 0.12 240); /* Lighter Indigo */
+    --primary-foreground: oklch(0.1 0.03 240);
+    --secondary: oklch(0.25 0.06 160); /* Darker Emerald */
+    --secondary-foreground: oklch(0.92 0.03 160);
+    --muted: oklch(0.18 0.03 240);
+    --muted-foreground: oklch(0.65 0.04 240);
+    --accent: oklch(0.35 0.1 80); /* Darker Gold */
+    --accent-foreground: oklch(0.95 0.05 80);
+    --destructive: oklch(0.45 0.15 25);
+    --border: oklch(0.25 0.05 240 / 0.4);
+    --input: oklch(0.25 0.05 240 / 0.4);
+    --ring: oklch(0.65 0.12 240);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    background-image: 
+      radial-gradient(at 0% 0%, oklch(var(--primary) / 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, oklch(var(--secondary) / 0.05) 0px, transparent 50%);
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+.legal-text {
+  font-family: var(--font-serif);
+}
+
+.glass {
+  @apply backdrop-blur-xl border border-border shadow-2xl;
+  background-color: var(--card);
+  background-image: linear-gradient(
+    135deg,
+    oklch(1 0 0 / 0.1),
+    oklch(1 0 0 / 0.05)
+  );
+}
+
+.liquid-glass {
+  @apply backdrop-blur-xl border border-border shadow-2xl relative overflow-hidden;
+  background-color: var(--card);
+  background-image: linear-gradient(
+    135deg,
+    oklch(1 0 0 / 0.1),
+    oklch(1 0 0 / 0.05)
+  );
+}
+
+.liquid-glass::before {
+  content: '';
+  @apply absolute -inset-[100%] -z-10 opacity-30 blur-[100px] animate-pulse;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    oklch(var(--primary) / 0.2),
+    oklch(var(--secondary) / 0.2),
+    oklch(var(--accent) / 0.2),
+    oklch(var(--primary) / 0.2)
+  );
+}
+
+.chat-bubble-ai {
+  @apply backdrop-blur-xl border border-border shadow-2xl rounded-2xl rounded-tl-none px-5 py-4;
+  background-color: var(--card);
+  background-image: linear-gradient(
+    135deg,
+    oklch(1 0 0 / 0.1),
+    oklch(1 0 0 / 0.05)
+  );
+}
+
+.chat-bubble-user {
+  @apply bg-primary text-primary-foreground rounded-2xl rounded-tr-none px-5 py-4 shadow-lg shadow-primary/20;
+}
